@@ -1,0 +1,188 @@
+{
+  "entities": {
+    "Member": {
+      "title": "Member",
+      "description": "A demo student member who can both teach and learn skills on SkillSwap.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "major": { "type": "string", "maxLength": 100 },
+        "year": { "type": "string", "maxLength": 40 },
+        "avatarUrl": { "type": "string", "maxLength": 256 },
+        "bio": { "type": "string", "maxLength": 500 },
+        "initialCredits": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "name", "major", "year", "avatarUrl", "bio", "initialCredits", "createdAt"]
+    },
+    "Wallet": {
+      "title": "Wallet",
+      "description": "Credit wallet summary for a member, synchronized atomically with the transaction ledger.",
+      "type": "object",
+      "properties": {
+        "memberId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "balance": { "type": "number" },
+        "totalEarned": { "type": "number" },
+        "totalSpent": { "type": "number" },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["memberId", "balance", "totalEarned", "totalSpent", "updatedAt"]
+    },
+    "SkillOffer": {
+      "title": "SkillOffer",
+      "description": "A skill session offered by a student mentor with category, difficulty, duration, and credit cost.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 800 },
+        "mentorId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mentorName": { "type": "string", "maxLength": 100 },
+        "mentorAvatarUrl": { "type": "string", "maxLength": 256 },
+        "category": {
+          "type": "string",
+          "enum": ["Programming", "Web Development", "Design", "Languages", "Music", "Video Editing", "Academics"],
+          "maxLength": 40
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced"],
+          "maxLength": 20
+        },
+        "durationMinutes": { "type": "number" },
+        "creditCost": { "type": "number" },
+        "averageRating": { "type": "number" },
+        "ratingCount": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "title", "description", "mentorId", "mentorName", "mentorAvatarUrl", "category", "difficulty", "durationMinutes", "creditCost", "averageRating", "ratingCount", "createdAt"]
+    },
+    "TimeSlot": {
+      "title": "TimeSlot",
+      "description": "A single bookable time window attached to a skill offer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "offerId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mentorId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "startTime": { "type": "string", "maxLength": 40 },
+        "endTime": { "type": "string", "maxLength": 40 },
+        "isBooked": { "type": "boolean" },
+        "bookingId": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "offerId", "mentorId", "startTime", "endTime", "isBooked", "bookingId"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A peer learning session booked by a learner for a specific offer time slot.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "offerId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slotId": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "skillTitle": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 40 },
+        "durationMinutes": { "type": "number" },
+        "mentorId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mentorName": { "type": "string", "maxLength": 100 },
+        "learnerId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "learnerName": { "type": "string", "maxLength": 100 },
+        "startTime": { "type": "string", "maxLength": 40 },
+        "endTime": { "type": "string", "maxLength": 40 },
+        "creditCost": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["BOOKED", "COMPLETED", "CANCELLED"],
+          "maxLength": 20
+        },
+        "refundedAmount": { "type": "number" },
+        "earnedCredited": { "type": "boolean" },
+        "rated": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "offerId", "slotId", "skillTitle", "category", "durationMinutes", "mentorId", "mentorName", "learnerId", "learnerName", "startTime", "endTime", "creditCost", "status", "refundedAmount", "earnedCredited", "rated", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Immutable ledger entry recording every credit booking deduction, cancellation refund, or mentor completion earning.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": {
+          "type": "string",
+          "enum": ["BOOKING", "REFUND", "EARNING"],
+          "maxLength": 20
+        },
+        "amount": { "type": "number" },
+        "bookingId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "description": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "memberId", "type", "amount", "bookingId", "description", "createdAt"]
+    },
+    "Rating": {
+      "title": "Rating",
+      "description": "Learner review and 1-5 star rating tied to a single completed booking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "offerId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mentorId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "learnerId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "learnerName": { "type": "string", "maxLength": 100 },
+        "stars": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "bookingId", "offerId", "mentorId", "learnerId", "learnerName", "stars", "comment", "createdAt"]
+    },
+    "SystemSentinel": {
+      "title": "SystemSentinel",
+      "description": "Idempotent seed sentinel marker.",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "seededAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["seeded", "seededAt"]
+    }
+  },
+  "firestore": {
+    "/members/{memberId}": {
+      "schema": { "$ref": "#/entities/Member" },
+      "description": "Demo student profiles."
+    },
+    "/wallets/{memberId}": {
+      "schema": { "$ref": "#/entities/Wallet" },
+      "description": "One wallet document per member."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/SkillOffer" },
+      "description": "Peer skill offers created by mentors."
+    },
+    "/slots/{slotId}": {
+      "schema": { "$ref": "#/entities/TimeSlot" },
+      "description": "Bookable time slots belonging to skill offers."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Booked, completed, and cancelled peer sessions."
+    },
+    "/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Immutable credit wallet ledger entries."
+    },
+    "/ratings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Rating" },
+      "description": "One rating per completed booking."
+    },
+    "/system/{docId}": {
+      "schema": { "$ref": "#/entities/SystemSentinel" },
+      "description": "Seed state sentinel."
+    }
+  }
+}
